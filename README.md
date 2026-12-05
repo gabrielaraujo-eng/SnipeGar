@@ -91,8 +91,8 @@ A versão atual é uma beta funcional. O próximo ciclo de desenvolvimento vai a
 │   ├── snipegar-banner.png       # banner oficial do projeto
 │   ├── snipegar-favicon.png      # favicon oficial do projeto
 │   └── ManusCC0-*.ttf            # tipografia local
-├── vendor/
-│   └── three.min.js              # dependência estática
+├── js/
+│   └── three.min.js              # dependência estática Three.js
 ├── versoes-antigas/              # histórico da organização inicial
 └── .github/workflows/pages.yml   # publicação no GitHub Pages
 ```

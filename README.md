@@ -1,95 +1,131 @@
-# game-3d starter (three.js + Rapier)
+# SnipeGar
 
-A complete, small 3D game — **Sky Cores**: run, jump and dash across floating islands to collect
-every energy core before the clock runs out, avoiding patrol drones. It exists to be *changed*:
-the engine layer is fixed scaffolding, the game layer is the part you rewrite.
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/SnipeGar/">
+    <img src="./assets/snipegar-banner.png" alt="Banner promocional do SnipeGar: rifle de precisão diante de alvos em uma floresta de montanha" width="100%">
+  </a>
+</p>
 
-```bash
-pnpm install
-pnpm dev      # http://localhost:5173
-pnpm build    # typecheck + production build + JS/font budgets + total-size report
-pnpm test     # unit tests (rules, save, i18n, level)
-pnpm smoke    # after build: headless browser playthrough + screenshots in shots/
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/SnipeGar/">▶ Jogar SnipeGar</a></strong></p>
+
+> FPS de sniper em primeira pessoa criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
+
+**SnipeGar** é um jogo de precisão para navegador. Na versão atual, você controla um rifle fictício em uma operação de treinamento na floresta de altitude, procura alvos de prática, usa a mira telescópica e tenta concluir a operação com o maior nível de precisão possível.
+
+O projeto está em **beta**. A base jogável já existe e a campanha, os desafios, o arsenal e o sistema de progressão estão sendo expandidos por etapas.
+
+## O que já dá para jogar
+
+- Operação Linha Verde em um cenário 3D de floresta;
+- cinco alvos de treino, incluindo alvos móveis;
+- câmera em primeira pessoa;
+- rifle fictício visível na tela;
+- mira, zoom e retícula de precisão;
+- disparos, pontuação, cronômetro e indicador de precisão;
+- menus de campanha, desafios, arsenal, operador e configurações;
+- XP, créditos, missões, estatísticas e conquistas;
+- arsenal com equipamentos disponíveis e desbloqueáveis;
+- controles para computador e celular;
+- progresso salvo no `localStorage` do navegador;
+- interface integralmente em português brasileiro.
+
+## Controles
+
+| Ação | Computador | Celular |
+| --- | --- | --- |
+| Movimentação | `WASD` | botões direcionais na tela |
+| Mirar | mouse | arrastar na área **ARRASTE PARA MIRAR** |
+| Disparar | clique esquerdo | botão **DISPARAR** |
+| Aproximar a mira | `Q` | disponível na próxima revisão touch |
+| Correr | `Shift` | — |
+| Pausar | `Esc` | botão do navegador ou retornar ao menu |
+
+No computador, clique no canvas para capturar o mouse. No celular, os controles aparecem somente depois de iniciar uma operação.
+
+## Como jogar
+
+1. Abra a página publicada.
+2. Escolha **CAMPANHA** ou **CONTINUAR**.
+3. Use a retícula para localizar os alvos.
+4. Atire somente quando tiver uma linha de visão limpa.
+5. Acompanhe o tempo, a pontuação, a munição e a precisão.
+6. Consulte **OPERADOR** para ver seu progresso e **ARSENAL** para acompanhar os desbloqueios.
+
+O jogo não usa contas nem servidor próprio. XP, créditos, estatísticas e configurações ficam armazenados no navegador do dispositivo.
+
+## Estado atual e próximos passos
+
+A versão atual é uma beta funcional. O próximo ciclo de desenvolvimento vai ampliar:
+
+- operações de campanha em deserto, montanhas, neve e zona urbana fictícia;
+- objetivos diferentes para cada missão;
+- desafios com regras próprias, recordes e avaliações;
+- recarga, munição e comportamento balístico mais detalhados;
+- sons de interface, ambiente, disparo e recarga;
+- animações da arma e transições de tela;
+- mais rifles fictícios, acessórios e personalização;
+- desempenho e controles touch em aparelhos variados.
+
+## Stack
+
+- HTML5 e CSS3;
+- JavaScript com módulos ES;
+- [Three.js](https://threejs.org/) para o cenário 3D, câmera, iluminação e alvos;
+- `localStorage` para progresso, estatísticas e configurações;
+- GitHub Actions e GitHub Pages para publicação;
+- sem backend próprio, contas ou pagamentos obrigatórios.
+
+## Estrutura
+
+```text
+.
+├── index.html                    # jogo e metadados
+├── style.css                     # identidade visual e responsividade
+├── js/
+│   ├── main.js                   # execução do jogo e cena 3D
+│   ├── mobile.js                 # controles touch
+│   ├── expansion.js              # campanha, desafios e telas de progressão
+│   ├── data.js                   # missões, desafios e rifles
+│   └── engine.js                 # salvamento e regras auxiliares
+├── assets/
+│   ├── snipegar-banner.png       # banner oficial do projeto
+│   ├── snipegar-favicon.png      # favicon oficial do projeto
+│   └── ManusCC0-*.ttf            # tipografia local
+├── vendor/
+│   └── three.min.js              # dependência estática
+├── versoes-antigas/              # histórico da organização inicial
+└── .github/workflows/pages.yml   # publicação no GitHub Pages
 ```
 
-## Layout
+## Rodar localmente
 
-| Path | Role | Change it? |
-| --- | --- | --- |
-| `src/engine/loop.ts` | Fixed 60 Hz simulation + interpolated rendering | Rarely |
-| `src/engine/input.ts` | Keyboard/mouse, gamepad, touch → one action state | Add actions here |
-| `src/engine/physics.ts` | Rapier world, collider helpers, render interpolation | Rarely |
-| `src/engine/renderer.ts` | WebGL renderer, quality presets, bloom | Rarely |
-| `src/engine/audio.ts` | Music/SFX buses, synthesized SFX, `load()` for files | Add sounds |
-| `src/engine/save.ts` | Versioned localStorage save + leaderboard | Add fields + parsing |
-| `src/engine/i18n.ts` | en / zh-CN, browser detection, saved choice wins | Rarely |
-| `src/engine/assets.ts` | Cached GLTF/texture loading with progress | Use it for models |
-| `src/game/config.ts` | Source defaults and active gameplay configuration | Yes |
-| `src/game/tuning.ts` | Tweak catalog, atomic validation and activation boundaries | Yes |
-| `src/game/rules.ts` | Pure score/lives/clock/win rules (unit tested) | Yes |
-| `src/game/world.ts` | Level layout, sky, lights, islands, stones, lifts | Yes |
-| `src/game/player.ts` | Character controller + game feel + procedural model | Yes |
-| `src/game/*.ts` | Camera, cores, drones, particles, scene orchestration | Yes |
-| `src/ui/`, `src/styles/main.css` | HTML/CSS title, HUD, pause, settings, results | Yes |
-| `src/i18n/*.json` | All player-facing text (both files, same keys) | Yes |
+O jogo é estático e não exige instalação de dependências:
 
-## Rules for changes
+```bash
+python3 -m http.server 8000
+```
 
-- **Simulation in `step()`, visuals in `render()`/`animate()`.** Gameplay state only changes in
-  fixed steps; read presses there with `input.consume(action)`, never `pressed()`.
-- **Rules stay pure.** Scoring, win/lose and progression go in `rules.ts` with tests; scene code
-  reports events and reads state.
-- **Every visible string is an i18n key** in both `en.json` and `zh-CN.json` (a test enforces
-  matching keys and placeholders). English and Chinese use the bundled Manus CC0 fonts in `public/fonts/`;
-  if you add new Chinese text, check it renders (missing glyphs fall back to system fonts).
-- **UI is HTML/CSS**, not canvas. Keep the game look: display font, outlined text, hard offset
-  shadows, skewed buttons, notched panels. Menus must stay keyboard/gamepad navigable
-  (`data-nav` on focusable controls).
-- **Colliders come from the helpers** in `physics.ts` with the same sizes as the meshes.
-- Keep `npm run build` within the JS/font budgets (`scripts/check-size.mjs`) and `npm run smoke` green.
-  Total game asset size is reported without a hard limit.
+Depois abra <http://localhost:8000>.
 
-## Controls
+Também é possível usar Live Server ou qualquer servidor HTTP estático. Abrir diretamente com `file://` pode impedir o carregamento correto dos módulos.
 
-Keyboard/mouse: WASD move, mouse look (click to capture), Space jump (hold = higher), Shift
-sprint, F or left click dash, Esc pause. Gamepad: left stick, right stick, A jump, X/RB dash,
-LB sprint, Start pause. Touch: left-side stick, right-side drag to look, JUMP / DASH buttons.
+## Publicação
 
-## Credits
+O repositório publica automaticamente a raiz do projeto no GitHub Pages por meio do workflow:
 
-Fonts: ManusCC0 (regular, medium, bold) and ManusCC0 Sans CJK SC — CC0 1.0.
-The bundled Chinese font preserves its 6,547-codepoint repertoire; no font download is required.
-See `public/fonts/ManusCC0-LICENSE.txt`.
-Libraries: three.js (MIT), Rapier (Apache-2.0).
+```text
+.github/workflows/pages.yml
+```
 
-## Preview Tweak
+- **Jogar:** <https://gabrielaraujo-eng.github.io/SnipeGar/>
+- **Código:** <https://github.com/gabrielaraujo-eng/SnipeGar>
 
-`src/game/tuning.ts` is this game's parameter manager. The Addon panel reads its
-catalog; `config.ts` owns source defaults and the active configuration used by gameplay.
-When adapting the game, keep only controls with actual gameplay consumers, and preserve
-stable IDs for unchanged parameters. Define ranges, units and the correct activation
-boundary. Register through `scripts/manus-tuning/adapter.js` only under `import.meta.env.DEV`.
-Keep the Vite plugin and `scripts/__manus__/` helpers intact; production builds exclude
-the browser adapter and never inject the bridge.
+## Privacidade
 
-Apply changes preview state only. `LIVE` parameters are read in the next game update;
-`NEXT_ACTION` parameters activate at the relevant jump/dash start; `NEXT_RUN` parameters
-activate in `Game.start`. Model/collider size and gravity are not exposed by this version.
-Do not mutate the source defaults or persist Apply to localStorage. Save with Manus
-checks the snapshot against the current catalog and edits `DEFAULT_CONFIG`, then uses
-the normal Three.js Web build/checkpoint workflow. Keep existing gameplay parameter
-managers when extending an older project; do not create a competing store.
+SnipeGar funciona localmente no navegador. O jogo não envia partidas, pontuações, progresso ou dados pessoais para um servidor próprio. O salvamento é feito no armazenamento local do dispositivo.
 
-For server-authoritative multiplayer, expose local cosmetic controls only until gameplay
-parameters have explicit server-side development support. The descriptor's GAMEPLAY flag
-is a classification, not server authorization or ranked-score enforcement.
+## Créditos
 
-The preview plugin reads the ignored `.manus-webdev/preview-identity.json` v1 projection
-written by the Runtime when initializing, attaching or restoring this project. It contains
-only the resource ID and canonical project directory; private Host bindings and starter
-receipts are not template dependencies. Missing identity disables the bridge.
-The manager latches `tuning.unranked` when non-default GAMEPLAY values become active and
-resets it only at the next run using that run's active values. `Game` snapshots this onto
-`RunState.unranked`; local results cannot save such runs. Preserve this guard when changing
-scoring. When adding online leaderboards, skip submissions for unranked runs and enforce
-eligibility in the authoritative server too; client flags are not proof of a fair score.
+Criado por **Gabriel Lúcio de Araújo**.
+
+Assets visuais do banner e do favicon foram produzidos especificamente para representar a beta atual do SnipeGar: treinamento de precisão, floresta de altitude, rifle fictício e alvos de prática.
